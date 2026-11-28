@@ -344,8 +344,8 @@
     <!-- POPUP WENN BEREITS EINE ANDERE MÖGLICHKEIT GEWÄHLT WURDE -->
     <div id="choice-locked-modal" class="popup-overlay">
         <div class="popup-content">
-            <h2 id="choice-locked-title">Schon eine andere Wahl getroffen 😬</h2>
-            <p id="choice-locked-text">Für dieses Türchen hast du dich schon entschieden. Komm an einem anderen Tag wieder!</p>
+            <h2 id="choice-locked-title">Heute hast du schon eine andere Wahl getroffen 😬</h2>
+            <p id="choice-locked-text">Morgen kannst du etwas anderes wählen!</p>
             <button onclick="closeChoiceLockedModal()">Okay</button>
         </div>
     </div>
@@ -368,7 +368,7 @@
             <!-- Türchen werden via JS platziert -->
         </div>
     </div>
-    <button class="btn-back" onclick="window.location.href='menu.html'">⬅ Zurück zum Menü</button>
+    <button class="btn-back" onclick="window.location.href='../index.html'">⬅ Zurück zum Menü</button>
 
 <script>
     let selectedDoorNumber = null;
@@ -769,9 +769,6 @@
             if (promptEl) {
                 promptEl.innerText = 'Bereits gewählt: ' + chosenLabel;
             }
-            if (subtextEl) {
-                subtextEl.innerText = 'Die anderen Optionen sind ausgegraut. Ein Klick darauf zeigt dir, wann du wiederkommen kannst.';
-            }
         } else {
             if (promptEl) {
                 promptEl.innerText = 'Nach was ist dir heute?';
@@ -1024,7 +1021,7 @@
             const chosenName = optionLabelsByType[alreadyChosenType] || alreadyChosenType;
             document.getElementById('choice-locked-title').innerText = 'Schon eine andere Wahl getroffen 😬';
             document.getElementById('choice-locked-text').innerText =
-                'Du hast dich für dieses Türchen schon für „' + chosenName + '“ entschieden. Komm an einem anderen Tag wieder, wenn du etwas anderes ausprobieren möchtest!';
+                'Heute hast du dich schon für „' + chosenName + '“ entschieden. Komm morgen wieder, um etwas anderes zu wählen!';
             document.getElementById('choice-locked-modal').classList.add('visible');
             return;
         }
