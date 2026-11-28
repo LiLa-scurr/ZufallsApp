@@ -204,7 +204,7 @@
         }
 
         .advent-door::before {
-            content: var(--door-icon, '');
+            content: var(--door-icon, '❄️');
             font-size: 78px;
             position: absolute;
             top: 50%; left: 50%;
@@ -313,15 +313,15 @@
     <audio id="advent-audio" src="advent-music.mp3" loop autoplay playsinline></audio>
 
     <!-- DAUERHAFTER MUSIK-WECHSEL BUTTON OBEN RECHTS -->
-    <button id="btn-music-switch" class="btn-music-switch" onclick="toggleMusicTrack()"> Zu Lottis Musik</button>
+    <button id="btn-music-switch" class="btn-music-switch" onclick="toggleMusicTrack()">🎵 Zu Lottis Musik</button>
 
     <!-- POPUP FÜR BONUS-ÜBERRASCHUNG -->
     <div id="bonus-modal" class="popup-overlay">
         <div class="popup-content">
-            <h2> Überraschung</h2>
-            <p>Da ich weiß, wie gern du diese Advents-Musik magst, kannst du ab heute auch eine andere Musik für den Hintergrund auswählen.  Viel Vergnügen! </p>
+            <h2>🎁 Überraschung</h2>
+            <p>Da ich weiß, wie gern du diese Advents-Musik magst, kannst du ab heute auch eine andere Musik für den Hintergrund auswählen. 😁 Viel Vergnügen! ❤️</p>
             <p id="bonus-current-track" class="door-prompt">Aktuell läuft: Linus Musik</p>
-            <button class="option-btn" onclick="toggleMusicTrack()"> Jetzt Musik wechseln</button>
+            <button class="option-btn" onclick="toggleMusicTrack()">🎶 Jetzt Musik wechseln</button>
             <button onclick="closeBonusModal()" style="margin-top: 12px;">Fertig</button>
         </div>
     </div>
@@ -332,11 +332,11 @@
             <h2 id="door-modal-title">Türchen</h2>
             <p id="door-modal-prompt" class="door-prompt">Nach was ist dir heute?</p>
             <p id="door-modal-subtext" style="margin-bottom: 10px;">Du musst dich für eine Sache entscheiden.</p>
-            <button id="btn-choice-spruch" class="option-btn" data-choice-type="spruch" onclick="openDoorContent('spruch')"> Toller Spruch</button>
-            <button id="btn-choice-bild" class="option-btn" data-choice-type="bild" onclick="openDoorContent('bild')"> Schönes Bild</button>
-            <button id="btn-choice-sudoku" class="option-btn" data-choice-type="sudoku" onclick="openDoorContent('sudoku')"> Ein Sudoku</button>
-            <button id="btn-choice-video" class="option-btn" data-choice-type="video" onclick="openDoorContent('video')"> Lustiges Video</button>
-            <button id="door-bonus-btn" class="bonus-option-btn" onclick="openBonusFromDoor()"> Überraschung</button>
+            <button id="btn-choice-spruch" class="option-btn" data-choice-type="spruch" onclick="openDoorContent('spruch')">💬 Toller Spruch</button>
+            <button id="btn-choice-bild" class="option-btn" data-choice-type="bild" onclick="openDoorContent('bild')">🖼️ Schönes Bild</button>
+            <button id="btn-choice-sudoku" class="option-btn" data-choice-type="sudoku" onclick="openDoorContent('sudoku')">🧩 Ein Sudoku</button>
+            <button id="btn-choice-video" class="option-btn" data-choice-type="video" onclick="openDoorContent('video')">🎬 Lustiges Video</button>
+            <button id="door-bonus-btn" class="bonus-option-btn" onclick="openBonusFromDoor()">🎁 Überraschung</button>
             <button onclick="closeDoorModal()" style="background: #545456; color: white; margin-top: 15px;">Abbrechen</button>
         </div>
     </div>
@@ -344,7 +344,7 @@
     <!-- POPUP WENN BEREITS EINE ANDERE MÖGLICHKEIT GEWÄHLT WURDE -->
     <div id="choice-locked-modal" class="popup-overlay">
         <div class="popup-content">
-            <h2 id="choice-locked-title">Heute hast du schon eine andere Wahl getroffen </h2>
+            <h2 id="choice-locked-title">Heute hast du schon eine andere Wahl getroffen 😬</h2>
             <p id="choice-locked-text">Morgen kannst du etwas anderes wählen!</p>
             <button onclick="closeChoiceLockedModal()">Okay</button>
         </div>
@@ -368,7 +368,7 @@
             <!-- Türchen werden via JS platziert -->
         </div>
     </div>
-    <button class="btn-back" onclick="window.location.href='../index.html'"> Zurück zum Menü</button>
+    <button class="btn-back" onclick="window.location.href='../index.html'">⬅ Zurück zum Menü</button>
 
 <script>
     let selectedDoorNumber = null;
@@ -396,12 +396,12 @@
         advent: {
             src: 'advent-music.mp3',
             name: 'Linus Musik',
-            switchLabel: ' Zu Lottis Musik'
+            switchLabel: '🎵 Zu Lottis Musik'
         },
         aschenbroedel: {
             src: 'aschenbroedel-music.mp3',
             name: 'Lottis Musik',
-            switchLabel: ' Zu Linus Musik'
+            switchLabel: '🎵 Zu Linus Musik'
         }
     };
 
@@ -420,16 +420,16 @@
     };
 
     const optionEmojisByType = {
-        spruch: '',
-        bild: '',
-        sudoku: '',
-        video: ''
+        spruch: '💬',
+        bild: '🖼️',
+        sudoku: '🧩',
+        video: '🎬'
     };
 
     function getDoorMainIcon(num) {
-        if (num === 6) return '';
-        if (num === 24) return '';
-        return '';
+        if (num === 6) return '🎅🏼';
+        if (num === 24) return '🎄';
+        return '❄️';
     }
 
     // Am 06.12. (Türchen 6): Nikolaus-Funktion (fester Inhalt pro Türchen/Option, kein &fresh)
@@ -709,7 +709,7 @@
 
         if (isWeihnachtsbaumDoor(doorKey)) {
             if (promptEl) {
-                promptEl.innerText = 'Fröhliche Weihnacht mein Schatz  Damit du auch sehen kannst, was ich noch alles auf Lager hatte, kannst du hier jeden Knopf beliebig oft klicken und kriegst immer was neues angezeigt, bis es sich irgendwann wiederholt. Ich liebe dich! ';
+                promptEl.innerText = 'Fröhliche Weihnacht mein Schatz 🎄🫂 Damit du auch sehen kannst, was ich noch alles auf Lager hatte, kannst du hier jeden Knopf beliebig oft klicken und kriegst immer was neues angezeigt, bis es sich irgendwann wiederholt. Ich liebe dich! ❤️';
             }
             if (subtextEl) {
                 subtextEl.innerText = '';
@@ -723,7 +723,7 @@
 
         if (isNikolausDoor(doorKey)) {
             if (promptEl) {
-                promptEl.innerText = 'Fröhlichen Nikolaus meine Liebste! \nZur Feier des Tages ist heute jede Option freigeschaltet. Viel Spaß!';
+                promptEl.innerText = 'Fröhlichen Nikolaus meine Liebste! 🎅🏼💝\nZur Feier des Tages ist heute jede Option freigeschaltet. Viel Spaß!';
             }
             if (subtextEl) {
                 subtextEl.innerText = '';
@@ -969,9 +969,9 @@
 
         if (alreadyChosenType && alreadyChosenType !== type) {
             const chosenName = optionLabelsByType[alreadyChosenType] || alreadyChosenType;
-            document.getElementById('choice-locked-title').innerText = 'Schon eine andere Wahl getroffen ';
+            document.getElementById('choice-locked-title').innerText = 'Schon eine andere Wahl getroffen 😬';
             document.getElementById('choice-locked-text').innerText =
-                'Heute hast du dicn schon für „' + chosenName + '“ entschieden. Morgen kannst du eine andere Auswahl treffen!';
+                'Heute hast du dich schon für „' + chosenName + '“ entschieden. Morgen kannst du eine andere Auswahl treffen!';
             document.getElementById('choice-locked-modal').classList.add('visible');
             return;
         }
@@ -1009,7 +1009,7 @@
         container.innerHTML = '';
         snowParticles = [];
 
-        const snowIcons = ['', '', '', ''];
+        const snowIcons = ['❄️', '❅', '❆', '✨'];
         const count = 110;
 
         for (let i = 0; i < count; i++) {
