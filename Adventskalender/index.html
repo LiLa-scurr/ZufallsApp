@@ -390,7 +390,6 @@
     const DOOR_CHOICE_STORAGE_KEY = 'lotti_advent_door_choices_v2';
     const BONUS_ACTIVATED_STORAGE_KEY = 'lotti_advent_bonus_music_unlocked_v1';
     const MUSIC_TRACK_STORAGE_KEY = 'lotti_advent_selected_music_v1';
-    const TEST_DOORS = ['Test 1', 'Test 2', 'Test 3', 'Test 4'];
     const ALL_CHOICE_TYPES = ['spruch', 'bild', 'sudoku', 'video'];
 
     const MUSIC_TRACKS = {
@@ -433,16 +432,14 @@
         return '❄️';
     }
 
-    // Türchen 6 sowie Test 2 nutzen die Nikolaus-Funktion (fester Inhalt pro Türchen/Option, kein &fresh)
+    // Am 06.12. (Türchen 6): Nikolaus-Funktion (fester Inhalt pro Türchen/Option, kein &fresh)
     function isNikolausDoor(doorKey) {
-        const key = String(doorKey);
-        return doorKey === 6 || key === '6' || key === 'Test 2';
+        return doorKey === 6 || String(doorKey) === '6';
     }
 
-    // Türchen 24 sowie Test 3 nutzen die Weihnachts-Funktion (jedes Mal neuer Inhalt über &fresh)
+    // Am 24.12. (Türchen 24): Weihnachts-Funktion (jedes Mal neuer Inhalt über &fresh)
     function isWeihnachtsbaumDoor(doorKey) {
-        const key = String(doorKey);
-        return doorKey === 24 || key === '24' || key === 'Test 3';
+        return doorKey === 24 || String(doorKey) === '24';
     }
 
     function resumeAdventAudioNow() {
@@ -485,7 +482,6 @@
         if (!audio) return;
 
         if (paused) {
-            // Beim ersten Spruch-Start merken, ob die Musik vorher lief.
             if (spruchMusicPauseActive) return;
 
             spruchMusicShouldResume = !audio.paused || pendingMusicResume;
@@ -496,7 +492,6 @@
             return;
         }
 
-        // Nur eine Pause aufheben, die vom Spruch ausgelöst wurde.
         if (!spruchMusicPauseActive) return;
 
         const shouldResume = spruchMusicShouldResume;
@@ -508,11 +503,8 @@
         }
     }
 
-    // Für spruch.html aus dem iframe erreichbar machen.
     window.setSpruchMusicPaused = setSpruchMusicPaused;
 
-    // Eigene Schließfunktion für Sprüche. Sie ruft ausdrücklich NICHT
-    // closeContentOverlay() auf, damit die Video-Musiksteuerung unberührt bleibt.
     function closeSpruchContentOverlay() {
         setSpruchMusicPaused(false);
 
@@ -529,7 +521,7 @@
 
     function isBonusAvailable() {
         const now = new Date();
-        // Ab 1. Dezember verfügbar (Monat 11 = Dezember)
+        // Ab 01.12. verfügbar (Monat 11 = Dezember)
         return now.getMonth() === 11 && now.getDate() >= 1;
     }
 
@@ -579,11 +571,11 @@
         updateMusicButtonsUI();
     }
 
-    function updateDoorBonusButton(doorNum) {
+    function updateDoorBonusButton() {
         const doorBonusBtn = document.getElementById('door-bonus-btn');
         if (!doorBonusBtn) return;
 
-        const showBonus = !isBonusActivated() && (doorNum === 'Test 1' || isBonusAvailable());
+        const showBonus = !isBonusActivated() && isBonusAvailable();
         doorBonusBtn.style.display = showBonus ? 'block' : 'none';
     }
 
@@ -602,7 +594,7 @@
             switchBtn.style.display = isBonusActivated() ? 'inline-block' : 'none';
         }
 
-        updateDoorBonusButton(selectedDoorNumber);
+        updateDoorBonusButton();
     }
 
     function openBonusModal() {
@@ -625,10 +617,6 @@
         const nextKey = currentKey === 'advent' ? 'aschenbroedel' : 'advent';
         setSelectedTrackKey(nextKey);
         applyMusicTrack(nextKey, true);
-    }
-
-    function isTestDoor(num) {
-        return typeof num === 'string' && num.startsWith('Test');
     }
 
     function loadDoorChoices() {
@@ -680,20 +668,16 @@
     }
 
     function getBadgeEmojiForDoor(doorKey) {
+        if (isNikolausDoor(doorKey)) {
+            return '🎅🏼';
+        }
+
         if (isWeihnachtsbaumDoor(doorKey)) {
             const list = getUsedTypesForDoor(doorKey);
             if (list.length > 0) {
                 return optionEmojisByType[list[list.length - 1]] || '🎄';
             }
-            return '';
-        }
-
-        if (isNikolausDoor(doorKey)) {
-            const list = getUsedTypesForDoor(doorKey);
-            if (list.length > 0) {
-                return optionEmojisByType[list[list.length - 1]] || '🎅🏼';
-            }
-            return '';
+            return '🎄';
         }
 
         const used = getUsedTypesForDoor(doorKey);
@@ -706,6 +690,14 @@
     function applyDoorVisualState(doorEl, num) {
         const used = getUsedTypesForDoor(num);
         const badgeEl = doorEl.querySelector('.advent-door-badge');
+
+        if (isNikolausDoor(num)) {
+            doorEl.classList.add('door-opened');
+            if (badgeEl) {
+                badgeEl.innerText = '🎅🏼';
+            }
+            return;
+        }
 
         if (used.length > 0) {
             doorEl.classList.add('door-opened');
@@ -751,7 +743,7 @@
 
         if (isNikolausDoor(doorKey)) {
             if (promptEl) {
-                promptEl.innerText = 'Fröhlichen Nikolaus meine Liebste! 💝\nZur Feier des Tages, ist heute jede Option freigeschaltet. Viel Spaß!';
+                promptEl.innerText = 'Fröhlichen Nikolaus meine Liebste! 🎅🏼💝\nZur Feier des Tages ist heute jede Option freigeschaltet. Viel Spaß!';
             }
             if (subtextEl) {
                 subtextEl.innerText = '';
@@ -768,6 +760,9 @@
             const chosenLabel = optionLabelsByType[alreadyChosenType] || alreadyChosenType;
             if (promptEl) {
                 promptEl.innerText = 'Bereits gewählt: ' + chosenLabel;
+            }
+            if (subtextEl) {
+                subtextEl.innerText = 'Die anderen Optionen sind ausgegraut. Ein Klick darauf zeigt dir, wann du wiederkommen kannst.';
             }
         } else {
             if (promptEl) {
@@ -838,7 +833,7 @@
 
         const numSpan = document.createElement('span');
         numSpan.className = 'advent-door-number';
-        numSpan.innerText = isTestDoor(num) ? num.replace('Test ', 'T') : num;
+        numSpan.innerText = num;
         door.appendChild(numSpan);
 
         door.style.left = x + 'px';
@@ -861,27 +856,7 @@
         const canvasHeight = canvas.clientHeight;
         const padding = 20;
 
-        // 4 Test-Türchen kompakt in der Mitte des Canvas anordnen
-        const centerX = canvasWidth / 2;
-        const centerY = canvasHeight / 2;
-        const offsetX = 58;
-        const offsetY = 58;
-
-        const centerPositions = [
-            { x: centerX - offsetX - doorSize / 2, y: centerY - offsetY - doorSize / 2 },
-            { x: centerX + offsetX - doorSize / 2, y: centerY - offsetY - doorSize / 2 },
-            { x: centerX - offsetX - doorSize / 2, y: centerY + offsetY - doorSize / 2 },
-            { x: centerX + offsetX - doorSize / 2, y: centerY + offsetY - doorSize / 2 }
-        ];
-
         const placedDoors = [];
-
-        TEST_DOORS.forEach((num, idx) => {
-            const pos = centerPositions[idx];
-            placedDoors.push({ x: pos.x, y: pos.y });
-            canvas.appendChild(createDoorElement(num, pos.x, pos.y));
-        });
-
         const doorNumbers = [29, 30, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
         shuffleArray(doorNumbers);
 
@@ -913,8 +888,6 @@
     }
 
     function isDoorUnlocked(num) {
-        if (isTestDoor(num)) return true;
-
         const now = new Date();
         const month = now.getMonth(); // 0 = Jan, 10 = Nov, 11 = Dez
         const day = now.getDate();
@@ -941,9 +914,9 @@
         }
 
         selectedDoorNumber = num;
-        document.getElementById('door-modal-title').innerText = isTestDoor(num) ? num + '-Türchen' : 'Türchen ' + num;
+        document.getElementById('door-modal-title').innerText = 'Türchen ' + num;
         updateModalChoiceButtons(num);
-        updateDoorBonusButton(num);
+        updateDoorBonusButton();
         const modal = document.getElementById('door-options-modal');
         modal.classList.add('visible');
     }
@@ -961,8 +934,8 @@
         modal.classList.remove('visible');
     }
 
-    // Weihnachts-Funktion (für Türchen 24 sowie aktuell zum Testen für T3):
-    // ?door= bleibt sauber auf dem Türchen, während ?fresh=... für jedes Mal neu zieht
+    // Weihnachts-Funktion (am 24.12. / Türchen 24):
+    // ?door=24 bleibt sauber, während ?fresh=... bei jedem Klick neu zieht
     function openChristmasContent(doorKey, type) {
         christmasClickCounter += 1;
         saveDoorChoice(doorKey, type);
@@ -996,7 +969,7 @@
             return;
         }
 
-        // Nikolaus-Funktion (für Türchen 6 sowie aktuell zum Testen für T2):
+        // Nikolaus-Funktion (am 06.12. / Türchen 6):
         // Kein &fresh-Parameter, damit beim wiederholten Öffnen immer derselbe Inhalt erscheint
         if (isNikolausDoor(doorKey)) {
             saveDoorChoice(doorKey, type);
@@ -1021,7 +994,7 @@
             const chosenName = optionLabelsByType[alreadyChosenType] || alreadyChosenType;
             document.getElementById('choice-locked-title').innerText = 'Schon eine andere Wahl getroffen 😬';
             document.getElementById('choice-locked-text').innerText =
-                'Heute hast du dich schon für „' + chosenName + '“ entschieden. Komm morgen wieder, um etwas anderes zu wählen!';
+                'Du hast dich für dieses Türchen schon für „' + chosenName + '“ entschieden. Komm an einem anderen Tag wieder, wenn du etwas anderes ausprobieren möchtest!';
             document.getElementById('choice-locked-modal').classList.add('visible');
             return;
         }
