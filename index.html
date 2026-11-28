@@ -249,7 +249,80 @@
         .btn-anniversary { 
             background: linear-gradient(135deg, #feb632 0%, #fd4b44 35%, #bf219d 70%, #7022e0 100%); 
         } 
-        
+
+        /* Weihnachtlicher Adventskalender-Button mit Lichterkette */
+        .christmas-btn-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-top: 22px;
+            z-index: 6;
+        }
+
+        .string-lights {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: calc(100% - 20px);
+            margin: 0 auto -4px auto;
+            padding: 0 6px;
+            pointer-events: none;
+        }
+
+        .string-lights::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 8px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+        }
+
+        .light-bulb {
+            position: relative;
+            width: 9px;
+            height: 12px;
+            border-radius: 50% 50% 45% 45%;
+            background: var(--bulb-color, #ffd54f);
+            box-shadow: 0 0 8px var(--bulb-color, #ffd54f), 0 0 14px var(--bulb-color, #ffd54f);
+            animation: bulbTwinkle 1.6s ease-in-out infinite alternate;
+        }
+
+        .light-bulb:nth-child(1) { --bulb-color: #ff5252; animation-delay: 0s; }
+        .light-bulb:nth-child(2) { --bulb-color: #ffd740; animation-delay: 0.25s; }
+        .light-bulb:nth-child(3) { --bulb-color: #69f0ae; animation-delay: 0.5s; }
+        .light-bulb:nth-child(4) { --bulb-color: #40c4ff; animation-delay: 0.75s; }
+        .light-bulb:nth-child(5) { --bulb-color: #ff80ab; animation-delay: 1s; }
+        .light-bulb:nth-child(6) { --bulb-color: #ffd740; animation-delay: 1.25s; }
+        .light-bulb:nth-child(7) { --bulb-color: #ff5252; animation-delay: 1.5s; }
+
+        @keyframes bulbTwinkle {
+            0% {
+                opacity: 0.55;
+                transform: translateY(0) scale(0.92);
+                filter: brightness(0.85);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(-2px) scale(1.08);
+                filter: brightness(1.3);
+            }
+        }
+
+        .btn-advent {
+            margin-top: 0;
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #b71c1c 100%);
+            color: #fffde7;
+            border: 2px solid rgba(255, 215, 64, 0.85);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 14px rgba(255, 213, 79, 0.35);
+        }
+
+        .btn-advent:hover {
+            filter: brightness(1.08);
+        }
+
         .btn-back { background: #545456; font-size: 14px; padding: 10px 20px; margin-top: 30px; } 
 
         /* ==========================================
@@ -371,6 +444,14 @@
             <div class="heart-fluid"></div>
         </div>
     </div>
+
+    <div id="popup-modal" class="popup-overlay hidden">
+        <div class="popup-content">
+            <h2>Für meine Lotti ❤️</h2>
+            <p>Viel Spaß beim Stöbern und Lachen!</p>
+            <button onclick="closePopup()">Weiter</button>
+        </div>
+    </div>
     
     <div id="view-menu" class="view hidden">
         <h1>
@@ -384,6 +465,21 @@
         <button class="btn-anniversary" onclick="triggerPulse(this); startHeartRain(); switchView('text');">
             Für meine Mausi<br>zum Jahrestag
         </button>
+
+        <div class="christmas-btn-wrapper">
+            <div class="string-lights" aria-hidden="true">
+                <span class="light-bulb"></span>
+                <span class="light-bulb"></span>
+                <span class="light-bulb"></span>
+                <span class="light-bulb"></span>
+                <span class="light-bulb"></span>
+                <span class="light-bulb"></span>
+                <span class="light-bulb"></span>
+            </div>
+            <button type="button" class="btn-advent" onclick="triggerPulse(this); window.location.href='Adventskalender/index.html'">
+                Zu Lottis Adventskalender 🎄
+            </button>
+        </div>
     </div>
 
     <div id="view-gallery" class="view hidden">
@@ -405,7 +501,7 @@
             <p>Mit dir kann ich Gegenden neu entdecken, Tulpen flücken gehen & schöne Spiegelselfies machen. Wir können im Bett rumschlunzen, genüßlich Kaffee und Kuchen im Café verzehren oder im Urlaub richtig schlemmen.</p>
             <p>Ich find dich echt ganz knorke Mausi.</p>
             <p>Meine Liebste Maus, ich liebe dich!</p>
-            <p>Und ich bin immer da für dich! <3</p>
+            <p>Und ich bin immer da für dich! &lt;3</p>
             <p>Dein Linus</p>
         </div>
         <button class="btn-back" onclick="switchView('menu')">⬅ Zurück zum Menü</button>
@@ -572,12 +668,14 @@
 
     function showPopup() {
         const popup = document.getElementById('popup-modal');
+        if (!popup) return;
         popup.classList.remove('hidden');
         setTimeout(() => popup.classList.add('visible'), 50);
     }
 
     function closePopup() {
         const popup = document.getElementById('popup-modal');
+        if (!popup) return;
         popup.classList.remove('visible');
         setTimeout(() => popup.classList.add('hidden'), 500);
     }
