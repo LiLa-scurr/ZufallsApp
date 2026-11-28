@@ -761,9 +761,6 @@
             if (promptEl) {
                 promptEl.innerText = 'Bereits gewählt: ' + chosenLabel;
             }
-            if (subtextEl) {
-                subtextEl.innerText = 'Die anderen Optionen sind ausgegraut. Ein Klick darauf zeigt dir, wann du wiederkommen kannst.';
-            }
         } else {
             if (promptEl) {
                 promptEl.innerText = 'Nach was ist dir heute?';
@@ -994,7 +991,7 @@
             const chosenName = optionLabelsByType[alreadyChosenType] || alreadyChosenType;
             document.getElementById('choice-locked-title').innerText = 'Schon eine andere Wahl getroffen 😬';
             document.getElementById('choice-locked-text').innerText =
-                'Du hast dich für dieses Türchen schon für „' + chosenName + '“ entschieden. Komm an einem anderen Tag wieder, wenn du etwas anderes ausprobieren möchtest!';
+                'Heute hast du dicn schon für „' + chosenName + '“ entschieden. Morgen kannst du eine andere Auswahl treffen!';
             document.getElementById('choice-locked-modal').classList.add('visible');
             return;
         }
