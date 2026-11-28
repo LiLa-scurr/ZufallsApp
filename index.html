@@ -346,61 +346,6 @@
         }
 
         /* ==========================================
-           POP-UP MODAL
-           ========================================== */
-        .popup-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(0, 0, 0, 0.6);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-
-        .popup-overlay.visible { opacity: 1; }
-
-        .popup-content {
-            background: rgba(30, 30, 30, 0.85);
-            padding: 30px 25px;
-            border-radius: 20px;
-            max-width: 80%;
-            text-align: center;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
-            transform: translateY(30px) scale(0.9);
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .popup-overlay.visible .popup-content { transform: translateY(0) scale(1); }
-
-        .popup-content h2 {
-            margin-top: 0;
-            font-size: 22px;
-            color: #feb632;
-            margin-bottom: 15px;
-        }
-
-        .popup-content p {
-            font-size: 16px;
-            line-height: 1.5;
-            margin-bottom: 15px;
-            color: #eeeeee;
-        }
-
-        .popup-content button {
-            background: #ffffff;
-            color: #1e1e1e;
-            font-size: 16px;
-            padding: 12px 30px;
-            margin-top: 5px;
-            box-shadow: 0 4px 15px rgba(255,255,255,0.2);
-        }
-        /* ==========================================
            SPEZIELLES STYLING FÜR DIE TEXT-SEITE
            ========================================== */
         #view-text {
@@ -442,14 +387,6 @@
     <div id="heart-loader" class="heart-loader-wrapper">
         <div class="heart-mask">
             <div class="heart-fluid"></div>
-        </div>
-    </div>
-
-    <div id="popup-modal" class="popup-overlay hidden">
-        <div class="popup-content">
-            <h2>Für meine Lotti ❤️</h2>
-            <p>Viel Spaß beim Stöbern und Lachen!</p>
-            <button onclick="closePopup()">Weiter</button>
         </div>
     </div>
     
@@ -661,24 +598,9 @@
                 loader.style.display = 'none';
                 document.getElementById('view-menu').classList.remove('hidden');
                 setTimeout(() => document.getElementById('view-menu').classList.add('visible'), 50);
-                setTimeout(() => showPopup(), 1500); 
             }, 800);
         }, 2000); 
     };
-
-    function showPopup() {
-        const popup = document.getElementById('popup-modal');
-        if (!popup) return;
-        popup.classList.remove('hidden');
-        setTimeout(() => popup.classList.add('visible'), 50);
-    }
-
-    function closePopup() {
-        const popup = document.getElementById('popup-modal');
-        if (!popup) return;
-        popup.classList.remove('visible');
-        setTimeout(() => popup.classList.add('hidden'), 500);
-    }
 
     function triggerPulse(btn) {
         btn.classList.add('pulse');
